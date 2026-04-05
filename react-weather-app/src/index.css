@@ -1,0 +1,135 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+/* @layer base {
+  html {
+    font-family: "Roboto", sans-serif;
+    /* scale: 75%;
+    margin: 0;
+    padding: 0; */
+  /*}
+} */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    /* Gradient động tạo cảm giác chiều sâu */
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* @layer components { */
+  /* Container chính với hiệu ứng kính mờ */
+  /* .glass-container {
+    @apply mx-auto max-w-screen-md mt-4 py-6 px-8 shadow-2xl rounded-3xl mb-8;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  } */
+
+  @layer components {
+  /* Sửa glass-container để đảm bảo nội dung không bị lệch */
+  .glass-container {
+    @apply mx-auto max-w-screen-md mt-4 py-6 px-8 shadow-2xl rounded-3xl mb-8;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+  }
+  /* Nút bấm hiệu ứng hover mềm mại */
+  .btn-interaction {
+    @apply transition-all duration-200 ease-in-out hover:scale-110 active:scale-90 hover:text-cyan-300;
+  }
+
+  /* Input tùy chỉnh */
+  .search-input {
+    @apply text-lg font-light p-3 w-full shadow-inner focus:outline-none capitalize rounded-xl;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+  }
+  
+  .search-input::placeholder {
+    @apply text-gray-300 lowercase;
+  }
+
+  /* Các thẻ dự báo nhỏ */
+  /* .forecast-card {
+    @apply flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  } */
+   .forecast-card {
+    @apply flex flex-col items-center justify-center p-3 rounded-xl min-w-[80px]; /* Thêm min-w để các card đều nhau */
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+
+  
+  .forecast-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    @apply -translate-y-1 shadow-lg;
+  }
+}
+
+/* Ẩn thanh cuộn nhưng vẫn cho phép lướt */
+/* .scrollbar-hide::-webkit-scrollbar {
+  display: none;
+} */
+ .scrollbar-hide {
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+@layer components {
+  /* Khung chứa chính cho toàn bộ App */
+  .glass-container {
+    @apply mx-auto max-w-screen-md mt-4 py-6 px-8 shadow-2xl rounded-3xl mb-8;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Thẻ dự báo cho từng mốc giờ/ngày */
+  .forecast-card {
+    @apply flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[80px];
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .forecast-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    @apply -translate-y-1 shadow-lg;
+  }
+
+  /* Ẩn thanh cuộn khi danh sách quá dài */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+img {
+  max-width: none; /* Ngăn chặn Tailwind ép ảnh về max-width 100% gây méo */
+  @apply block;
+}
+
+.drop-shadow-md {
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+}
